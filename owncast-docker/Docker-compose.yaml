@@ -1,0 +1,13 @@
+version: "3"
+
+services:
+  owncast:
+    image: owncast/owncast:latest 
+    container_name: owncast
+    ports:
+      - "8082:8080"   # Web interface
+      - "1935:1935"   # RTMP stream from OBS
+    volumes:
+      - ./data:/app/data
+      - ./webroot:/app/webroot
+    #restart: unless-stopped
